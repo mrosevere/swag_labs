@@ -1,12 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../pages/LoginPage";
 
-test('standard user can log in', async ({ page }) => {
-    await page.goto('/');
+// Happy path: the main login journey, using the standard demo account.
+test("standard user can log in", async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
 
-    await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
+  // Public demo credentials shown on the Swag Labs login page, not secrets.
+  await loginPage.login("standard_user", "secret_sauce");
 
-    await expect(page).toHaveURL(/inventory\.html/);
-    await expect(page.getByTestId('title')).toHaveText('Products');
+  // Two checks: the URL shows we navigated, the title shows the page rendered.
+  await expect(page).toHaveURL(/inventory\.html/);
+  await expect(page.getByTestId("title")).toHaveText("Products");
 });
