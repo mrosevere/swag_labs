@@ -12,3 +12,56 @@ test("standard user can log in", async ({ page, loginPage }) => {
   await expect(page).toHaveURL(/inventory\.html/);
   await expect(page.getByTestId("title")).toHaveText("Products");
 });
+
+
+// Each row is one login attempt that should be rejected.
+const rejectedLogins = [
+  {
+    name: "wrong password",
+    username: "standard_user",
+    password: "wrong_password",
+    message: "Epic sadface: Username and password do not match any user in this service",
+  },
+  {
+    name: "unknown username",
+    username: "nobody",
+    password: "secret_sauce",
+    message: "Epic sadface: Username and password do not match any user in this service",
+  },
+  {
+    name: "usernames are case sensitive",
+    username: "STANDARD_USER",
+    password: "secret_sauce",
+    message: "Epic sadface: Username and password do not match any user in this service",
+  },
+  {
+    name: "empty username",
+    username: "",
+    password: "secret_sauce",
+    message: "Epic sadface: Username is required",
+  },
+  {
+    name: "empty password",
+    username: "standard_user",
+    password: "",
+    message: "Epic sadface: Password is required",
+  },
+  {
+    name: "locked out user",
+    username: "locked_out_user",
+    password: "secret_sauce",
+    message: "Epic sadface: Sorry, this user has been locked out.",
+  },
+];
+
+// One test is generated per row. Test titles must be unique, hence `name`.
+for (const { name, username, password, message } of rejectedLogins) {
+  test(`login is rejected: ${name}`, async ({ loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login(username, password);
+    // The correct error message displays.
+    await expect(loginPage.error).toHaveText(message);
+    // We are still on the login screen.
+    await expect(loginPage.loginButton).toBeVisible();
+  });
+}

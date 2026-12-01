@@ -11,6 +11,7 @@ export class LoginPage {
   readonly username: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
+  readonly error: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,6 +21,7 @@ export class LoginPage {
     this.username = page.getByTestId("username");
     this.password = page.getByTestId("password");
     this.loginButton = page.getByTestId("login-button");
+    this.error = page.getByTestId("error")
   }
 
   /** Opens the login screen (the site's home page). */
