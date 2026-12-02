@@ -1,12 +1,14 @@
 // Import from our own fixtures file, not "@playwright/test", so we get loginPage.
 import { test, expect } from "../../fixtures/test";
+// Import password from our users data file. We use the same password for all users.
+import { PASSWORD } from "../../data/users";
 
 // Happy path: the main login journey, using the standard demo account.
 test("standard user can log in", async ({ page, loginPage }) => {
   await loginPage.goto();
 
   // Public demo credentials shown on the Swag Labs login page, not secrets.
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.login("standard_user", PASSWORD);
 
   // Two checks: the URL shows we navigated, the title shows the page rendered.
   await expect(page).toHaveURL(/inventory\.html/);
@@ -25,19 +27,19 @@ const rejectedLogins = [
   {
     name: "unknown username",
     username: "nobody",
-    password: "secret_sauce",
+    password: PASSWORD,
     message: "Epic sadface: Username and password do not match any user in this service",
   },
   {
     name: "usernames are case sensitive",
     username: "STANDARD_USER",
-    password: "secret_sauce",
+    password: PASSWORD,
     message: "Epic sadface: Username and password do not match any user in this service",
   },
   {
     name: "empty username",
     username: "",
-    password: "secret_sauce",
+    password: PASSWORD,
     message: "Epic sadface: Username is required",
   },
   {
@@ -49,7 +51,7 @@ const rejectedLogins = [
   {
     name: "locked out user",
     username: "locked_out_user",
-    password: "secret_sauce",
+    password: PASSWORD,
     message: "Epic sadface: Sorry, this user has been locked out.",
   },
 ];

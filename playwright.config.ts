@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { SHOPPER_USERS, authFile } from "./data/users";
 
 /**
  * Read environment variables from file.
@@ -11,6 +12,17 @@ import { defineConfig, devices } from "@playwright/test";
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+// Builds one shop project: one user on one browser, starting already logged in.
+function shopProject(username: string, browser: string, device: object) {
+  return {
+    name: `${username}-${browser}`,
+    testDir: "./tests/shop",
+    use: { ...device, storageState: authFile(username) },
+    dependencies: ["setup"],
+  };
+}
+
 export default defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
@@ -34,27 +46,21 @@ export default defineConfig({
   },
 
   // Each project runs a set of tests under its own starting conditions.
-  projects: [
-    // Logs in once and saves the session to a file.
+ projects: [
+    // Logs in as each user once and saves each session to a file.
     { name: "setup", testMatch: /auth\.setup\.ts/ },
 
-    // Product tests: start already logged in as standard_user.
-    {
-      name: "standard_user-chromium",
-      testDir: "./tests/shop",
-      use: {
-        ...devices["Desktop Chrome"],
-        storageState: "playwright/.auth/standard_user.json",
-      },
-      dependencies: ["setup"],
-    },
+    // Every user runs the shop tests on Chromium.
+    ...SHOPPER_USERS.map((user) => shopProject(user, "chromium", devices["Desktop Chrome"])),
 
-    // Login tests: must start logged OUT, so no saved session.
-    {
-      name: "login-chromium",
-      testDir: "./tests/login",
-      use: { ...devices["Desktop Chrome"] },
-    },
+    // standard_user is the reference user, so it also runs on the other browsers.
+    shopProject("standard_user", "firefox", devices["Desktop Firefox"]),
+    shopProject("standard_user", "webkit", devices["Desktop Safari"]),
+
+    // Login tests start logged OUT, so no saved session and no user.
+    { name: "login-chromium", testDir: "./tests/login", use: { ...devices["Desktop Chrome"] } },
+    { name: "login-firefox", testDir: "./tests/login", use: { ...devices["Desktop Firefox"] } },
+    { name: "login-webkit", testDir: "./tests/login", use: { ...devices["Desktop Safari"] } },
 
     /* Test against mobile viewports. */
     // {

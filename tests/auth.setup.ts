@@ -1,13 +1,17 @@
 import { test as setup, expect } from "../fixtures/test";
+import { PASSWORD, SHOPPER_USERS, authFile } from "../data/users";
+import { LoginPage } from "../pages/LoginPage";
 
-const authFile = "playwright/.auth/standard_user.json";
+// One setup test per user: log in through the real login screen and save the session.
+for (const username of SHOPPER_USERS) {
+    setup(`log in as ${username}`, async ({ page, loginPage}) => {
+        // performance_glitch_user is deliberately slow to log in
+        setup.setTimeout(45_000);
 
-// Login in once through the actual login screen, then saves the session to a file
-setup("log in as standard_user", async ({ page, loginPage }) => {
-    await loginPage.goto();
-    await loginPage.login("standard_user", "secret_sauce");
-    await expect(page).toHaveURL(/inventory\.html/);
+        await loginPage.goto();
+        await loginPage.login(username, PASSWORD);
+        await expect(page).toHaveURL(/inventory\.html/);
 
-    // Saves the cookies and browser storage, so other tests can start logged in.
-    await page.context().storageState({ path: authFile });
-})
+        await page.context().storageState({ path: authFile(username) });
+    });
+};
