@@ -22,4 +22,9 @@ export class InventoryPage {
             has: this.page.getByTestId(`add-to-cart-${product.slug}`),
         });
     }
+
+    /** Opens the product list. Needs an already logged-in session. */
+    async goto() {
+        await this.page.goto("/inventory.html");
+    }
 }

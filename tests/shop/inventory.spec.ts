@@ -1,11 +1,10 @@
-import { test, expect } from "../fixtures/test";
-import { PRODUCTS } from "../data/products";
+import { test, expect } from "../../fixtures/test";
+import { PRODUCTS } from "../../data/products";
 
 test.describe("Inventory list", () => {
   // Log in before every test. Slow, and we'll replace it with a faster way later.
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.goto();
-    await loginPage.login("standard_user", "secret_sauce");
+  test.beforeEach(async ({ inventoryPage }) => {
+    await inventoryPage.goto();
   });
 
   // Four tests per product, so a problem points at one product and one attribute.

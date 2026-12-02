@@ -1,5 +1,5 @@
 // Import from our own fixtures file, not "@playwright/test", so we get loginPage.
-import { test, expect } from "../fixtures/test";
+import { test, expect } from "../../fixtures/test";
 
 // Happy path: the main login journey, using the standard demo account.
 test("standard user can log in", async ({ page, loginPage }) => {

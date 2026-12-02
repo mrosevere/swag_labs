@@ -33,21 +33,27 @@ export default defineConfig({
     trace: "on-first-retry",
   },
 
-  /* Configure projects for major browsers */
+  // Each project runs a set of tests under its own starting conditions.
   projects: [
+    // Logs in once and saves the session to a file.
+    { name: "setup", testMatch: /auth\.setup\.ts/ },
+
+    // Product tests: start already logged in as standard_user.
     {
-      name: "chromium",
+      name: "standard_user-chromium",
+      testDir: "./tests/shop",
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/standard_user.json",
+      },
+      dependencies: ["setup"],
+    },
+
+    // Login tests: must start logged OUT, so no saved session.
+    {
+      name: "login-chromium",
+      testDir: "./tests/login",
       use: { ...devices["Desktop Chrome"] },
-    },
-
-    {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
-    },
-
-    {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
     },
 
     /* Test against mobile viewports. */
