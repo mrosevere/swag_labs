@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 import { SHOPPER_USERS, authFile } from "./data/users";
+import type { MyOptions } from "./fixtures/test";
 
 /**
  * Read environment variables from file.
@@ -18,12 +19,12 @@ function shopProject(username: string, browser: string, device: object) {
   return {
     name: `${username}-${browser}`,
     testDir: "./tests/shop",
-    use: { ...device, storageState: authFile(username) },
+    use: { ...device, storageState: authFile(username), username },
     dependencies: ["setup"],
   };
 }
 
-export default defineConfig({
+export default defineConfig<MyOptions>({
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
