@@ -1,5 +1,12 @@
 import { PRODUCTS } from "./products";
 
+// The three sort choices that change the order. A to Z is the default, so it can't show a broken sort.
+const SORTS_THAT_CHANGE_ORDER = [
+  "sort: name Z to A",
+  "sort: price low to high",
+  "sort: price high to low",
+];
+
 /** One entry in the list of bugs we already know about. */
 export interface KnownDefect {
   id: string;
@@ -24,6 +31,18 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
     tests: ["Sauce Labs Red T-Shirt: name"],
   },
   {
+    id: "DEF-003",
+    summary: "Checkout can be completed with an empty cart",
+    users: ["standard_user"], // seen by hand as this user; widen once the tests run for every user
+    tests: [], // no automated test yet
+  },
+  {
+    id: "DEF-004",
+    summary: "Console error 'Params are not set' on the inventory page",
+    users: ["standard_user"], // seen by hand as this user; widen once the tests run for every user
+    tests: [], // the page-health check in the next step will cover this
+  },
+  {
     id: "DEF-005",
     summary: "Every product shows the same 404 placeholder image",
     users: ["problem_user"],
@@ -31,14 +50,31 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
   },
   {
     id: "DEF-006",
-    summary: "Prices are wrong, and they change on every reload",
+    summary:
+      "Prices are wrong and re-randomised on every redraw (so price sorting can't be verified; the product order itself looks correct)",
     users: ["visual_user"],
-    tests: PRODUCTS.map((product) => `${product.name}: price`),
+    tests: [
+      ...PRODUCTS.map((product) => `${product.name}: price`),
+      "sort: price low to high",
+      "sort: price high to low",
+    ],
   },
   {
     id: "DEF-007",
     summary: "Backpack image is the 404 placeholder",
     users: ["visual_user"],
     tests: ["Sauce Labs Backpack: image"],
+  },
+  {
+    id: "DEF-008",
+    summary: "Sorting does nothing: the list stays in A to Z order",
+    users: ["problem_user"],
+    tests: SORTS_THAT_CHANGE_ORDER,
+  },
+  {
+    id: "DEF-009",
+    summary: "Sorting does nothing and an error pop-up appears (pop-up text not yet captured)",
+    users: ["error_user"],
+    tests: SORTS_THAT_CHANGE_ORDER,
   },
 ];
