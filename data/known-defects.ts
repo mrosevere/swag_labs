@@ -77,4 +77,20 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
     users: ["error_user"],
     tests: SORTS_THAT_CHANGE_ORDER,
   },
+  {
+    id: "DEF-010",
+    summary: "Add to cart does nothing for the Bolt T-Shirt, Fleece Jacket and Red T-Shirt (badge never appears)",
+    users: ["problem_user", "error_user"],
+    tests: [
+      "add to cart: Sauce Labs Bolt T-Shirt",
+      "add to cart: Sauce Labs Fleece Jacket",
+      "add to cart: Sauce Labs Red T-Shirt",
+    ],
+  },
+  {
+    id: "DEF-011",
+    summary: "Removing the backpack from the cart does not clear the badge (other products not yet checked)",
+    users: ["problem_user", "error_user"],
+    tests: ["removing an item clears the badge"],
+  },
 ];

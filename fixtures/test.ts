@@ -1,5 +1,6 @@
 import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
+import { CartPage } from "../pages/CartPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { KNOWN_DEFECTS } from "../data/known-defects";
 
@@ -7,6 +8,7 @@ import { KNOWN_DEFECTS } from "../data/known-defects";
 type MyFixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
+    cartPage: CartPage;
     knownDefect: void;
     signedInAs: void;
 }
@@ -27,6 +29,15 @@ export const test = base.extend<MyFixtures & MyOptions>({
 
     // Hand it to the test. The test runs while we wait here.
     await use(inventoryPage);
+    },
+
+
+    // Runs only when a test asks for { cartPage }
+    cartPage: async ({ page }, use) => {
+        const cartPage = new CartPage(page);
+
+    // Hand it to the test. The test runs while we wait here.
+    await use(cartPage);
     },
 
     // A setting each project can choose. Defaults to standard_user.
