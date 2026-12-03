@@ -1,4 +1,4 @@
-import { test as base } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { KNOWN_DEFECTS } from "../data/known-defects";
@@ -8,6 +8,7 @@ type MyFixtures = {
     loginPage: LoginPage;
     inventoryPage: InventoryPage;
     knownDefect: void;
+    signedInAs: void;
 }
 
 // Extends Playwright's "test", which already provides "page", "request" etc
@@ -31,10 +32,28 @@ export const test = base.extend<MyFixtures & MyOptions>({
     // A setting each project can choose. Defaults to standard_user.
     username: ["standard_user", { option: true }],
 
+    // Runs before every test. Projects that start logged in must really be
+    // logged in as the user their name says. If not, fail straight away.
+    signedInAs: [
+        async ({ context, username }, use, testInfo) => {
+            // Only projects with a saved login (the shop ones) are checked.
+            if (testInfo.project.use.storageState) {
+                const cookies = await context.cookies();
+                const session = cookies.find((cookie) => cookie.name === "session-username");
+                expect(
+                    session?.value,
+                    `project "${testInfo.project.name}" should be logged in as ${username}`,
+            ).toBe(username);
+        }
+        await use();
+    },
+    { auto: true },
+  ],
+
     // Runs automatically before every test. If this test is on the known-defects
     // list for this user, tell Playwright to expect it to fail.
     knownDefect: [
-        async ({ username }, use, testInfo) => {
+        async ({ username, signedInAs }, use, testInfo) => {
             const defect = KNOWN_DEFECTS.find(
                 (d) => d.tests.includes(testInfo.title) && (d.users === "all" || d.users.includes(username)),
             );
@@ -48,7 +67,7 @@ export const test = base.extend<MyFixtures & MyOptions>({
 });
 
 // Re-exported so tests need only one import line.
-export { expect } from "@playwright/test";
+export { expect };
 
 
 export type MyOptions = { username: string };
