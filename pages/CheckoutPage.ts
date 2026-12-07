@@ -10,6 +10,7 @@ export class CheckoutPage {
   readonly lastName: Locator;
   readonly postalCode: Locator;
   readonly continueButton: Locator;
+  readonly error: Locator;
 
   // Screen 2: order overview
   readonly itemNames: Locator;
@@ -48,6 +49,12 @@ export class CheckoutPage {
     this.confirmationHeading = page.getByTestId("complete-header");
     this.confirmationText = page.getByTestId("complete-text");
     this.backToProductsButton = page.getByTestId("back-to-products");
+    this.error = page.getByTestId("error");
+  }
+
+  /** Go straight to the details form, skipping the cart. */
+  async gotoDetails() {
+    await this.page.goto("/checkout-step-one.html");
   }
 
   /** Fill in the details form and press Continue. */

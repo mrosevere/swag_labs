@@ -76,6 +76,10 @@ export default defineConfig<MyOptions>({
     { name: "login-firefox", testDir: "./tests/login", use: { ...devices["Desktop Firefox"] } },
     { name: "login-webkit", testDir: "./tests/login", use: { ...devices["Desktop Safari"] } },
 
+    // Example API tests. They are skipped unless API_BASE_URL is set.
+    { name: "api", testDir: "./tests/api", use: { baseURL: process.env.API_BASE_URL } },
+
+    
     /* Test against mobile viewports. */
     // {
     //   name: "Mobile Chrome",

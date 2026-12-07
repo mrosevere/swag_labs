@@ -32,9 +32,9 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
   },
   {
     id: "DEF-003",
-    summary: "Checkout can be completed with an empty cart",
-    users: ["standard_user"], // seen by hand as this user; widen once the tests run for every user
-    tests: [], // no automated test yet
+    summary: "Checkout can be started with an empty cart (completing an order was also possible when checked by hand)",
+    users: "all",
+    tests: ["cannot check out with an empty cart"],
   },
   {
     id: "DEF-004",
@@ -92,5 +92,17 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
     summary: "Removing the backpack from the cart does not clear the badge (other products not yet checked)",
     users: ["problem_user", "error_user"],
     tests: ["removing an item clears the badge"],
+  },
+  {
+    id: "DEF-012",
+    summary: "Last Name field does not accept input (typed text appears to go into First Name; confirm by hand)",
+    users: ["problem_user"],
+    tests: ["details rejected: missing first name", "details rejected: missing postcode"],
+  },
+  {
+    id: "DEF-013",
+    summary: "No 'Last Name is required' error when the last name is left blank (what happens instead not yet checked)",
+    users: ["error_user"],
+    tests: ["details rejected: missing last name"],
   },
 ];
