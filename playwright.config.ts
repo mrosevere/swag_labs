@@ -24,6 +24,16 @@ function shopProject(username: string, browser: string, device: object) {
   };
 }
 
+// Builds one smoke project: the purchase journey, as standard_user, on one browser.
+function smokeProject(browser: string, device: object) {
+  return {
+    name: `smoke-${browser}`,
+    testDir: "./tests/smoke",
+    use: { ...device, storageState: authFile("standard_user"), username: "standard_user" },
+    dependencies: ["setup"],
+  };
+}
+
 export default defineConfig<MyOptions>({
   testDir: "./tests",
   /* Run tests in files in parallel */
@@ -57,6 +67,9 @@ export default defineConfig<MyOptions>({
     // standard_user is the reference user, so it also runs on the other browsers.
     shopProject("standard_user", "firefox", devices["Desktop Firefox"]),
     shopProject("standard_user", "webkit", devices["Desktop Safari"]),
+    smokeProject("chromium", devices["Desktop Chrome"]),
+    smokeProject("firefox", devices["Desktop Firefox"]),
+    smokeProject("webkit", devices["Desktop Safari"]),
 
     // Login tests start logged OUT, so no saved session and no user.
     { name: "login-chromium", testDir: "./tests/login", use: { ...devices["Desktop Chrome"] } },
