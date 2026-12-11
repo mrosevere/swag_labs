@@ -1,6 +1,7 @@
 # Swag Labs automation suite
 
 A small automated test suite for [Swag Labs](https://www.saucedemo.com). 
+Originally built as a technical exercise, then extended as a learning project.
 It uses **Playwright** with **TypeScript**.
 
 The suite runs the same checks as each of the site's user accounts (standard, problem, error, visual, performance glitch) and compares what each one sees against a table of expected results. 
