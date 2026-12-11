@@ -39,7 +39,7 @@ export const KNOWN_DEFECTS: KnownDefect[] = [
   {
     id: "DEF-004",
     summary: "Console error 'Params are not set' on the inventory page",
-    users: ["standard_user"], // seen by hand as this user; widen once the tests run for every user
+    users: ["standard_user"], // seen by hand as this user; other users not yet checked
     tests: [], // Not yet covered by an automated test; see Roadmap
   },
   {

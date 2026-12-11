@@ -2,18 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 import { SHOPPER_USERS, authFile } from "./data/users";
 import type { MyOptions } from "./fixtures/test";
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from "dotenv";
-// import path from "path";
-// dotenv.config({ path: path.resolve(__dirname, ".env") });
-
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
-
 // Builds one shop project: one user on one browser, starting already logged in.
 function shopProject(username: string, browser: string, device: object) {
   return {
@@ -36,28 +24,27 @@ function smokeProject(browser: string, device: object) {
 
 export default defineConfig<MyOptions>({
   testDir: "./tests",
-  /* Run tests in files in parallel */
+  // Run tests in files in parallel.
   fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
+  // Fail the build on CI if test.only has been left in the code.
   forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
+  // Retry on CI only.
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
+  // One worker on CI, for stable runs.
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: "html",
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+
+  // Shared settings for all projects.
   use: {
-    /* Base URL to use in actions like `await page.goto("")`. */
     baseURL: "https://saucedemo.com",
-    // testIdAttribute makes page.getByTestId("username") look for data-test="username"
+    // Makes page.getByTestId("username") look for data-test="username".
     testIdAttribute: "data-test",
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    // Record a trace when a failed test is retried.
     trace: "on-first-retry",
   },
 
   // Each project runs a set of tests under its own starting conditions.
- projects: [
+  projects: [
     // Logs in as each user once and saves each session to a file.
     { name: "setup", testMatch: /auth\.setup\.ts/ },
 
@@ -67,6 +54,8 @@ export default defineConfig<MyOptions>({
     // standard_user is the reference user, so it also runs on the other browsers.
     shopProject("standard_user", "firefox", devices["Desktop Firefox"]),
     shopProject("standard_user", "webkit", devices["Desktop Safari"]),
+
+    // The full purchase journey on every browser.
     smokeProject("chromium", devices["Desktop Chrome"]),
     smokeProject("firefox", devices["Desktop Firefox"]),
     smokeProject("webkit", devices["Desktop Safari"]),
@@ -79,32 +68,10 @@ export default defineConfig<MyOptions>({
     // Example API tests. They are skipped unless API_BASE_URL is set.
     { name: "api", testDir: "./tests/api", use: { baseURL: process.env.API_BASE_URL } },
 
-    
-    /* Test against mobile viewports. */
-    // {
-    //   name: "Mobile Chrome",
-    //   use: { ...devices["Pixel 5"] },
-    // },
-    // {
-    //   name: "Mobile Safari",
-    //   use: { ...devices["iPhone 12"] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: "Microsoft Edge",
-    //   use: { ...devices["Desktop Edge"], channel: "msedge" },
-    // },
-    // {
-    //   name: "Google Chrome",
-    //   use: { ...devices["Desktop Chrome"], channel: "chrome" },
-    // },
+    // PLANNED (see Roadmap in README): mobile and branded browsers.
+    // Uncomment to run the smoke journey on them:
+    // smokeProject("mobile-chrome", devices["Pixel 7"]),
+    // smokeProject("mobile-safari", devices["iPhone 15"]),
+    // smokeProject("edge", { ...devices["Desktop Edge"], channel: "msedge" }),
   ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: "npm run start",
-  //   url: "http://localhost:3000",
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });

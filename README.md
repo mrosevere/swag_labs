@@ -14,15 +14,19 @@ The suite runs the same checks as each of the site's user accounts (standard, pr
 
 ## How to run it
 
-You need Node.js installed.
+You need Node.js installed. First, install everything:
 
 ```powershell
 npm install
 npx playwright install
-npx playwright test
-npm test             # runs the full suite (does the same thing as "npx playwright test")
+```
+
+Then run the tests:
+
+```powershell
+npm test             # the full suite (same as "npx playwright test")
 npm run test:smoke   # just the purchase journey on Chromium
-npm run report       # opens the HTML report
+npm run report       # open the HTML report
 ```
 
 Useful variations:
@@ -177,3 +181,8 @@ What I did and decided myself:
 - I triaged every failure into a real defect or a test problem before recording anything.
 
 The tests also caught mistakes, mine as well as the AI's: a typo in my own code made all users share one login, which the "which user am I?" guard now prevents. I would not trust a test I hadn't seen fail for the right reason, so I checked key tests by breaking things on purpose (for example, changing the tax rate and confirming the totals check fails).
+
+## Author
+
+**Mark Rosevere**: QA professional covering manual and automated testing, CI/CD and AI-assisted testing.
+[LinkedIn](https://www.linkedin.com/in/mark-rosevere-10600615/)
