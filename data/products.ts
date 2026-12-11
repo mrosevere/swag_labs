@@ -1,4 +1,4 @@
-// What each product SHOULD look like. Written from the intended behaviour,
+// What each product SHOULD look like. Written from the intended behaviour, not from what the site currently shows.
 export interface Product {
   slug: string; // used in data-test ids, e.g. add-to-cart-<slug>
   name: string;

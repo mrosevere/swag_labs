@@ -2,7 +2,7 @@ import { test, expect } from "../../fixtures/test";
 import { PRODUCTS } from "../../data/products";
 
 test.describe("Inventory list", () => {
-  // Log in before every test. Slow, and we'll replace it with a faster way later.
+  // Open the product list (already logged in via the saved session).
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.goto();
   });

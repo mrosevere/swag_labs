@@ -129,7 +129,7 @@ At the time of writing, 53 of the 331 runs are expected failures because of thes
 ## Assumptions
 
 - The "correct" product data (for example the backpack's description and the red T-shirt's name) is the intended content of the standard Swag Labs shop. This is my judgement, not a specification.
-- Tax is 8%, rounded to the nearest penny, and the overview's payment and shipping text is fixed. I confirmed both against the site.
+- Tax is 8%, rounded to the nearest cent, and the overview's payment and shipping text is fixed. I confirmed both against the site.
 - The sort order for equal prices is not checked, so only the displayed order of prices is compared.
 - The usernames and the shared password are shown on the login page itself, so they are not secrets. The checkout details are made up.
 
