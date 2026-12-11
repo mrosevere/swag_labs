@@ -20,6 +20,9 @@ You need Node.js installed.
 npm install
 npx playwright install
 npx playwright test
+npm test             # runs the full suite (does the same thing as "npx playwright test")
+npm run test:smoke   # just the purchase journey on Chromium
+npm run report       # opens the HTML report
 ```
 
 Useful variations:
